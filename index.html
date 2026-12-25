@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Um presente pra você</title>
+<meta name="claude:search" content="Um presente de Natal virtual: ao tocar na caixa, saem confetes e corações e aparece um recado íntimo num cartão pulsante, com dois botões de resposta. Um deles abre uma tela em chamas.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;800&display=swap">
+<style>
+/* layout: uma cena central; a caixa dá lugar ao cartão; o fogo ocupa a tela toda */
+:root{--bg:#14030f;--glow:#6d1041;--fg:#fff1f4;--soft:#f7b6c8;--rose:#ff2d6f;--wine:#9b0d3f;--gold:#ffd36b;--black:#0b0201;color-scheme:dark}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 55%,var(--glow),var(--bg) 68%) fixed,var(--bg);color:var(--fg);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:hidden}
+main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;text-align:center;box-sizing:border-box;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:400 clamp(2.6rem,11vw,4rem)/1.15 'Great Vibes',cursive;margin:0;text-wrap:balance;text-shadow:0 0 24px var(--rose)}
+p{margin:8px 0 0;color:var(--soft)}
+button{font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#gift{background:none;border:0;padding:0;width:min(260px,75vw);animation:float 3s ease-in-out infinite;filter:drop-shadow(0 18px 30px var(--black))}
+#gift svg{display:block;width:100%;overflow:visible}
+#lid{transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .7s .2s;transform-origin:120px 90px}
+#gift.open{animation:none}
+.open #lid{transform:translate(50px,-110px) rotate(32deg);opacity:0}
+@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
+.star{position:fixed;width:3px;height:3px;border-radius:50%;background:var(--fg);animation:twinkle 3s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.9}}
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:5;line-height:1}
+#note{width:100%;max-width:380px;box-sizing:border-box;padding:40px 26px 30px;border-radius:32px;background:linear-gradient(150deg,var(--rose),var(--wine));border:2px solid var(--soft);animation:pulse 1.2s ease-in-out infinite}
+#note h2{font:800 clamp(2rem,9vw,2.6rem)/1.2 Poppins,system-ui,sans-serif;margin:0 0 6px;text-wrap:balance}
+.emo{font-size:2.6rem;margin-bottom:22px}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 25px var(--rose)}50%{transform:scale(1.05);box-shadow:0 0 70px 12px var(--rose)}}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.acts button{border-radius:99px;padding:13px 24px;border:2px solid var(--fg);background:var(--fg);color:var(--wine)}
+#no{background:transparent;color:var(--fg)}
+#reply{font-size:1.5rem;line-height:1.3;font-weight:800;color:var(--fg);margin-top:18px;min-height:1.6em}
+#nope{position:fixed;inset:0;z-index:8;background:var(--black);display:flex;align-items:center;justify-content:center}
+#fire{position:absolute;inset:0;width:100%;height:100%}
+#nope h2{position:relative;margin:0;padding:0 16px;text-align:center;font:800 clamp(3rem,15vw,7rem)/1.15 Poppins,system-ui,sans-serif;text-transform:uppercase;color:#fff7cc;text-shadow:0 0 10px #ffd000,0 -6px 18px #ff8a00,0 -14px 34px #ff3d00,0 -24px 60px #d10000;animation:burn .18s infinite alternate}
+@keyframes burn{to{text-shadow:0 0 14px #ffe14d,0 -10px 24px #ff7000,0 -22px 42px #ff2200,0 -34px 70px #b00000;transform:translateY(-2px) scale(1.015)}}
+.back{background:none;border:0;color:var(--fg);text-decoration:underline;padding:12px 16px;margin-top:8px}
+#nope .back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:max(16px,env(safe-area-inset-left,0px));margin:0;border:2px solid var(--fg);border-radius:99px;text-decoration:none;background:var(--black)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+  <div id="closed">
+    <h1>Guardei uma coisa só pra você</h1>
+    <p>Abre com carinho… ou com pressa 🎁</p>
+  </div>
+  <button id="gift" aria-label="Abrir o presente">
+    <svg viewBox="0 0 240 230" aria-hidden="true">
+      <defs>
+        <linearGradient id="b" x1="0" x2="1"><stop stop-color="#ff3b6e"/><stop offset="1" stop-color="#8d0a35"/></linearGradient>
+        <linearGradient id="o" x1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".5" stop-color="#ffc94d"/><stop offset="1" stop-color="#b97a12"/></linearGradient>
+      </defs>
+      <rect x="35" y="112" width="170" height="112" rx="10" fill="url(#b)"/>
+      <rect x="35" y="112" width="170" height="14" fill="#000" opacity=".25"/>
+      <rect x="104" y="112" width="32" height="112" fill="url(#o)"/>
+      <g id="lid">
+        <path d="M120 80C90 20 40 30 58 62c10 18 42 18 62 18z M120 80c30-60 80-50 62-18-10 18-42 18-62 18z" fill="none" stroke="url(#o)" stroke-width="14" stroke-linejoin="round"/>
+        <rect x="22" y="80" width="196" height="38" rx="9" fill="url(#b)"/>
+        <rect x="104" y="80" width="32" height="38" fill="url(#o)"/>
+        <circle cx="120" cy="80" r="14" fill="url(#o)"/>
+      </g>
+    </svg>
+  </button>
+  <article id="note" hidden>
+    <h2>Quero você, sabia? Muito.</h2>
+    <div class="emo">❤️‍🔥</div>
+    <div class="acts">
+      <button id="yes">Também te quero</button>
+      <button id="no">Hoje não</button>
+    </div>
+    <div id="reply" aria-live="polite"></div>
+    <button class="back" id="back1">← Voltar</button>
+  </article>
+</main>
+<div id="nope" hidden><canvas id="fire"></canvas><h2 role="alert">Vai tomar no cu 🔥</h2><button class="back" id="back2">← Voltar</button></div>
+<script>
+const $=id=>document.getElementById(id), g=$('gift');
+let quadro;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(let i=0;i<50;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:${Math.random()*3}s`;document.body.prepend(s)}
+
+function burst(el,total){
+  if(calm)return;
+  const r=el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height*.45;
+  const cores=['#ffd36b','#ff2d6f','#5eead4','#fff1f4','#a78bfa'], coracoes=['❤️','💖','💕','💘'];
+  for(let i=0;i<total;i++){
+    const e=document.createElement('span');e.className='fx';e.setAttribute('aria-hidden','true');
+    if(i%3===0){e.textContent=coracoes[(i/3)%4];e.style.fontSize=18+Math.random()*24+'px'}
+    else{e.style.cssText=`width:${6+Math.random()*6}px;height:${10+Math.random()*8}px;background:${cores[i%5]};border-radius:2px`}
+    document.body.appendChild(e);
+    const dx=(Math.random()-.5)*innerWidth*1.1, up=100+Math.random()*innerHeight*.55, giro=(Math.random()-.5)*1080;
+    e.animate([
+      {transform:`translate(${x}px,${y}px) scale(.2)`,opacity:1,easing:'cubic-bezier(.1,.7,.4,1)'},
+      {transform:`translate(${x+dx*.65}px,${y-up}px) rotate(${giro/2}deg) scale(1)`,opacity:1,offset:.4,easing:'cubic-bezier(.5,0,.9,.6)'},
+      {transform:`translate(${x+dx}px,${innerHeight+60}px) rotate(${giro}deg)`,opacity:.8}
+    ],{duration:2200+Math.random()*1600,delay:Math.random()*350,fill:'both'}).onfinish=()=>e.remove();
+  }
+}
+
+g.addEventListener('click',()=>{
+  g.classList.add('open');g.disabled=true;
+  burst(g,160);
+  setTimeout(()=>{g.hidden=true;$('closed').hidden=true;$('note').hidden=false},1300);
+});
+$('yes').addEventListener('click',()=>{$('reply').textContent='AMÉM 🙏';burst($('yes'),60)});
+
+$('no').addEventListener('click',()=>{
+  cancelAnimationFrame(quadro);
+  $('nope').hidden=false;
+  const c=$('fire'),ctx=c.getContext('2d');
+  c.width=innerWidth;c.height=innerHeight;
+  const nova=()=>({x:Math.random()*c.width,y:c.height+30,r:20+Math.random()*45,vy:2+Math.random()*c.height/130,v:1});
+  const p=Array.from({length:220},()=>{const f=nova(),t=Math.random();f.y-=t*c.height*.6;f.v=1-t;return f});
+  (function draw(){
+    if($('nope').hidden)return;
+    ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,c.width,c.height);
+    ctx.globalCompositeOperation='lighter';
+    p.forEach((f,i)=>{
+      f.y-=f.vy;f.x+=(Math.random()-.5)*4;f.v-=.012;
+      if(f.v<=0)p[i]=f=nova();
+      const raio=f.r*f.v+4, gr=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,raio);
+      gr.addColorStop(0,`rgba(255,${Math.round(200*f.v)},20,${f.v*.6})`);gr.addColorStop(1,'rgba(200,0,0,0)');
+      ctx.fillStyle=gr;ctx.beginPath();ctx.arc(f.x,f.y,raio,0,7);ctx.fill();
+    });
+    if(!calm)quadro=requestAnimationFrame(draw);
+  })();
+});
+$('back1').addEventListener('click',()=>{
+  $('note').hidden=true;$('reply').textContent='';
+  g.classList.remove('open');g.disabled=false;g.hidden=false;$('closed').hidden=false;
+});
+$('back2').addEventListener('click',()=>{$('nope').hidden=true});
+</script>
+</body>
+</html>
